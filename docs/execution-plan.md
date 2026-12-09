@@ -1,6 +1,6 @@
 # lament-studio 执行计划
 
-> 状态：**P0/P1/P2/P3 完成；P4 博客重构待执行**
+> 状态：**P0–P4、P6 完成；P5 OmniHotSpot 待立项**
 > 日期：2026-12-09
 > 仓库：`LamentWy/lament-z`（本地 `~/github/lament-z`）
 > 关联仓库：`LamentWy/private-notes`（博客源码，私有）、`LamentWy/LamentWy.github.io`（博客 Pages 目标，公开）
@@ -220,7 +220,7 @@ curl -s https://api.cloudflare.com/client/v4/user/tokens/verify \
 - [x] P0 文案大纲确认（2026-12-10）
 - [x] P3 域名切换完成（2026-12-10）
 
-P0–P3 已完成；P4（博客导航重构）待执行。
+P0–P4 已完成；P6（SEO/分析收尾）已完成；P5（OmniHotSpot）待立项。
 
 ## 10. 执行记录
 
@@ -238,4 +238,7 @@ P0–P3 已完成；P4（博客导航重构）待执行。
 | 2026-12-10 | P3 博客 | CI CNAME 与 Pages 自定义域切到 `blog.lament-z.com`；子域 HTTPS 200；部署 run `48374553334` 因 `DEPLOY_TOKEN` 失效失败，线上内容未变 |
 | 2026-12-10 | P3 工作室 | `BASE_PATH=/`；Pages 自定义域 `lament-z.com`；根域 A 记录 DNS only；证书 approved |
 | 2026-12-10 | P3 完成 | 根域 HTTPS 强制开启；studio 与 blog 均 200；旧路径 `/blog/*` 跳博客；`/lament-z/` 返回 404 |
-| 2026-12-10 | 博客 CI 待修 | run `48374553334` 失败：`DEPLOY_TOKEN` 失效；见 `backlog.md` |
+| 2026-12-10 | 博客 CI 修复 | run `48374553334` 更新 token 后重跑成功；gh-pages 更新到 `cca6203` |
+| 2026-12-10 | P4 博客导航 | Java/数据库/消息队列合并为「技术存档」下拉；侧边栏归档分组；首页突出 1BRC 与书评；commit `9b6b1ad` |
+| 2026-12-10 | P6 SEO | studio 增加 robots/sitemap（`fc1fe9b`）；博客 hostname 切到 `blog.lament-z.com`，sitemap/robots/OG 跟随（`a05097f`） |
+| 2026-12-10 | 部署凭据 | 博客改用 `LamentWy.github.io` 的 deploy key（写权限），私钥存 `DEPLOY_KEY`；workflow `029d957` |

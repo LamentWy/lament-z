@@ -79,5 +79,5 @@ backlog.md      待办与维护项
 
 ## 维护提醒
 
-- 博客 CI 的 `DEPLOY_TOKEN` 当前失效，发布前需要更新；详见 `backlog.md`。
-- P4 博客导航重构、P5 OmniHotSpot、P6 SEO/分析待执行。
+- P5 OmniHotSpot 待立项；`spot.lament-z.com` 暂无记录。
+- 博客部署使用 `LamentWy.github.io` 的 deploy key（写权限），私钥存于 `private-notes` 的 `DEPLOY_KEY`；轮换时同时更新仓库 Deploy keys 与 secret。

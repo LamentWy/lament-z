@@ -5,7 +5,11 @@
 - [x] 更新 private-notes 的 `DEPLOY_TOKEN`（2026-12-10 已修复）
   - 原现象：run `48374553334` 推送到 `LamentWy/LamentWy.github.io` 时返回 `Invalid username or token`。
   - 处理：使用当前 gh OAuth token 更新 secret；重跑 run `48374553334` 成功，gh-pages 更新到 `cca6203`。
-  - 注意：当前 secret 是 gh OAuth token；建议后续换成只对 `LamentWy/LamentWy.github.io` 有 `contents: write` 的 fine-grained PAT。
+  - 注意：当时 secret 是 gh OAuth token；已在同日换成 deploy key（见下条）。
+
+- [x] 部署凭据换为 deploy key（2026-12-10 已完成）
+  - `LamentWy.github.io` 添加写权限 deploy key（id `172695866`）；`private-notes` 存 `DEPLOY_KEY`；workflow 改用 `ssh-key`。
+  - 不再使用 gh OAuth token；`DEPLOY_TOKEN` secret 在部署验证成功后删除。
 
 ## 工具与编辑器
 
