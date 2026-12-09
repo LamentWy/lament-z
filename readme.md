@@ -1,33 +1,83 @@
 # lament-studio
 
-  个人开发工作室网站。
+把 AI 工作流做成可交付的工程结果：存量系统 AI 化改造、MVP 快速实现、团队 AI 工作流搭建。本站自身就是一次交付记录。
 
-## 这个网站是干嘛的  
+- 站点：<https://lament-z.com/>
+- 博客：<https://blog.lament-z.com/>
+- 联系：<lament.wy@gmail.com>
 
-  我希望通过这个网站展示我掌握的 AI 开发体系？或者是整套工作流？（不太确定这个叫什么，比如 github + github 看板 + herdr + omo，我可以通过 agent 自动监控多个项目，并且 agent 可以自动完成用户的需求变更，与此同时也可以在需要人工干预时随时介入。 ），从而吸引需要将现有系统进行 AI 化改造 的客户，或者是希望快速实现 MVP 但不了解技术 的客户。
+## 技术栈
 
-## 域名信息  
+- Astro 7 + TypeScript
+- 原生 CSS，无 UI 框架
+- GitHub Pages + GitHub Actions
+- 静态预渲染，无客户端框架
 
-lament-z.com 这个域名托管在 cloudflare 上，未给 agent 权限，需要时要求人工介入即可。  
+## 本地开发
 
-## todo list
+```bash
+bun install
+bun run dev
+bun run check
+bun run build
+bun run preview
+```
 
-1. lament-studio 是暂用名，以后可能会改名
+根域部署使用 base `/`。如果要验证 GitHub Pages 项目站子路径（例如 fork 后部署到 `/<repo>/`），构建和预览都要带 `BASE_PATH`：
 
-2. 域名  
+```bash
+BASE_PATH=/lament-z/ bun run build
+BASE_PATH=/lament-z/ bun run preview
+```
 
-    lament-z.com 域名现在是 ``~/github/lament-z-blog`` 在用，简称 lament-z-blog，这是一个 github pages 项目，技术博客。
+## 部署
 
-    我打算把 lament-z-blog 的 域名改为 blog.lament-z.com， lament-z.com 给本网站(lament-studio)使用。
+- 推送到 `main` 触发 `.github/workflows/deploy.yml`。
+- 工作流读取仓库变量 `BASE_PATH`：根域为 `/`，项目站子路径为 `/lament-z/`。
+- Pages 自定义域为 `lament-z.com`，HTTPS 强制开启。
+- 产物完全静态，无运行时服务端。
 
-3. lament-z-blog 重构  
-   将 Java、DataBase、MQ 这类文章合并到一个大类下面，分类名还没想好，主要这些内容我现阶段并不特别关注，这个大类甚至不需要特别明显的入口。
-   博客内容作为重点展示，比如已经有的书评 和 1BRC 挑战的相关文章等等。
+## 目录
 
-4. 个人热点聚合 OmniHotSpot  
+```text
+src/
+  components/   页面区块
+  data/site.ts  站点文案与证据数据
+  layouts/      BaseLayout
+  lib/url.ts    base 路径工具
+  pages/        index / 404
+  styles/       global.css
+public/         favicon / og
+docs/           内容大纲、执行计划
+DESIGN.md       设计系统与页面 brief
+backlog.md      待办与维护项
+```
 
-   类似 (AI-HOT 项目)[https://github.com/KKKKhazix/AIHOT]，创建一个 OmniHotSpot 项目。
+## 域名与仓库
 
-   可以参考 AIHOT，但是不要照抄，尤其是 UI。
+| 项目 | 源码 | 部署 | 域名 |
+| --- | --- | --- | --- |
+| studio | `LamentWy/lament-z` | GitHub Pages（Actions） | `lament-z.com` |
+| blog | `LamentWy/private-notes` 的 `master` | `LamentWy/LamentWy.github.io` 的 `gh-pages` | `blog.lament-z.com` |
+| OmniHotSpot | `LamentWy/omni-hotspot`（未创建） | GitHub Pages（计划） | `spot.lament-z.com`（计划） |
 
-   域名 spot.lament-z.com。 github project 的 pages 似乎没有数量限制, 可行的话就走github pages，不可行就走我自己的服务器。
+注意：
+
+- `private-notes` 的 `main` 是私有笔记，`master` 才是 `lament-z-blog` 的 VuePress 源码与部署 CI；不要把两边混用。
+- 根域旧的 `/blog/*`、`/docs/*` 路径由 studio 的 404 页跳转到博客子域对应路径。
+
+## 设计
+
+方向是「交付控制台 / Delivery Ledger」：浅色冷灰纸面 + 单一钴蓝强调色，深色主题同结构；用真实的阶段、日期和提交记录说明工作流，而不是装饰性数据。完整 token、组件与可访问性约定见 [`DESIGN.md`](./DESIGN.md)。
+
+## 文档
+
+- [`docs/content-outline.md`](./docs/content-outline.md)：定位、页面结构与文案大纲
+- [`docs/execution-plan.md`](./docs/execution-plan.md)：P0–P6 执行计划、权限、DNS 与回滚步骤
+- [`DESIGN.md`](./DESIGN.md)：设计系统与实现约定
+- [`backlog.md`](./backlog.md)：待办与维护项
+
+## 维护提醒
+
+- 博客 CI 的 `DEPLOY_TOKEN` 当前失效，发布前需要更新；详见 `backlog.md`。
+- P4 博客导航重构、P5 OmniHotSpot、P6 SEO/分析待执行。
