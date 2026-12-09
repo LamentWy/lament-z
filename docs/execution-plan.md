@@ -1,6 +1,6 @@
 # lament-studio 执行计划
 
-> 状态：**GitHub 与 Cloudflare 均已授权并验证；P0/P1 完成；P2 施工中**
+> 状态：**P0/P1/P2 完成；P3 域名切换待执行**
 > 日期：2026-12-09
 > 仓库：`LamentWy/lament-z`（本地 `~/github/lament-z`）
 > 关联仓库：`LamentWy/private-notes`（博客源码，私有）、`LamentWy/LamentWy.github.io`（博客 Pages 目标，公开）
@@ -228,3 +228,5 @@ curl -s https://api.cloudflare.com/client/v4/user/tokens/verify \
 | 2026-12-09 | P0 | `docs/content-outline.md` 草稿完成 |
 | 2026-12-10 | P0 确认 | 内容大纲确认；联系邮箱 `lament.wy@gmail.com`，微信待定不上线 |
 | 2026-12-10 | P2 启动 | 确定 delivery ledger 视觉方向；开始 Astro 实现与 Pages 部署 |
+| 2026-12-10 | P2 实现 | Astro 单页、404、OG、响应式样式与 Pages 工作流；commit `f23f5ae`、`aa45933` |
+| 2026-12-10 | 部署成功 | GitHub Actions run `48367328886` 部署 `aa45933`；线上 200，404/跳转/博客回归通过 |
