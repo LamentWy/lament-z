@@ -13,11 +13,11 @@
 
 ## 博客
 
-- [ ] 文档页右侧 TOC 造成横向滚动（2026-12-10 发现，既有问题）
+- [x] 文档页右侧 TOC 造成横向滚动（2026-12-10 已修复）
   - 现象：`/docs/*` 页面在 1440 宽下 `scrollWidth` 比视口多 174–184px，1920 下多 136px；页面底部出现横向滚动条。
   - 定位：主题 `toc-place-holder` 内 `aside` 使用 `position: absolute; right: -256px`，右侧预留空间不足。
-  - 证据：改动前 `6c85c41` 与改动后构建在 1440/1920 的溢出数值一致，非 P4 导航改动引入。
-  - 处理时机：升级 `vuepress-theme-hope` 或调整 TOC 布局时一并处理。
+  - 处理：`src/.vuepress/styles/index.scss` 在视口 <2500px 时隐藏 TOC（宽屏仍显示），commit `3b756e6`。
+  - 验证：1440/1920 下 `scrollWidth === innerWidth`；2560 下 TOC 正常显示且无溢出。
 
 ## 工具与编辑器
 
