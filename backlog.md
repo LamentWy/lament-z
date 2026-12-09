@@ -11,6 +11,14 @@
   - `LamentWy.github.io` 添加写权限 deploy key（id `172695866`）；`private-notes` 存 `DEPLOY_KEY`；workflow 改用 `ssh-key`。
   - 不再使用 gh OAuth token；`DEPLOY_TOKEN` secret 在部署验证成功后删除。
 
+## 博客
+
+- [ ] 文档页右侧 TOC 造成横向滚动（2026-12-10 发现，既有问题）
+  - 现象：`/docs/*` 页面在 1440 宽下 `scrollWidth` 比视口多 174–184px，1920 下多 136px；页面底部出现横向滚动条。
+  - 定位：主题 `toc-place-holder` 内 `aside` 使用 `position: absolute; right: -256px`，右侧预留空间不足。
+  - 证据：改动前 `6c85c41` 与改动后构建在 1440/1920 的溢出数值一致，非 P4 导航改动引入。
+  - 处理时机：升级 `vuepress-theme-hope` 或调整 TOC 布局时一并处理。
+
 ## 工具与编辑器
 
 - [x] Biome LSP 是否安装（2026-12-10 决定：暂不安装，已完成）
