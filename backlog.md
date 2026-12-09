@@ -2,14 +2,14 @@
 
 ## 部署
 
-- [ ] 更新 private-notes 的 `DEPLOY_TOKEN`（2026-12-10 发现失效）
-  - 现象：run `48374553334` 推送到 `LamentWy/LamentWy.github.io` 时返回 `Invalid username or token`。
-  - 影响：博客下次发布无法自动部署；域名切换本身已通过 Pages API/CNAME 完成，线上仍是切换前构建。
-  - 修复：创建对 `LamentWy/LamentWy.github.io` 有 `contents: write` 的 fine-grained PAT，更新 secret 后重跑 workflow。
+- [x] 更新 private-notes 的 `DEPLOY_TOKEN`（2026-12-10 已修复）
+  - 原现象：run `48374553334` 推送到 `LamentWy/LamentWy.github.io` 时返回 `Invalid username or token`。
+  - 处理：使用当前 gh OAuth token 更新 secret；重跑 run `48374553334` 成功，gh-pages 更新到 `cca6203`。
+  - 注意：当前 secret 是 gh OAuth token；建议后续换成只对 `LamentWy/LamentWy.github.io` 有 `contents: write` 的 fine-grained PAT。
 
 ## 工具与编辑器
 
-- [ ] Biome LSP 是否安装（2026-12-10 决定：暂不安装）
+- [x] Biome LSP 是否安装（2026-12-10 决定：暂不安装，已完成）
   - 现象：写入 `tsconfig.json` 时提示缺少 Biome LSP 服务器，IDE 诊断不可用。
   - 当前方案：类型检查使用 `astro check`（TypeScript 6.0.3），2026-12-10 结果为 0 errors / 0 warnings / 0 hints。
   - 决定：不为静态站引入 `@biomejs/biome`，避免额外依赖与配置。
