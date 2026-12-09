@@ -108,25 +108,11 @@ export const evidence: EvidenceItem[] = [
     ],
   },
   {
-    label: "技术博客",
-    status: "可读",
-    tone: "ok",
-    body: "1BRC 系列、书评与调试记录，长期技术写作与表达能力。",
-    links: [{ label: "阅读博客", href: site.blog }],
-  },
-  {
     label: "OmniHotSpot",
     status: "建设中",
     tone: "warn",
     body: "定时抓取、构建与静态部署的链路，完成后替换为线上链接。",
     links: [],
-  },
-  {
-    label: "开源仓库",
-    status: "可查",
-    tone: "muted",
-    body: "工程习惯与长期维护记录，按项目类型挑选后展示。",
-    links: [{ label: "GitHub", href: site.github }],
   },
 ];
 
