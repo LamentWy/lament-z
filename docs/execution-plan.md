@@ -1,6 +1,6 @@
 # lament-studio 执行计划
 
-> 状态：**P0/P1/P2 完成；P3 域名切换待执行**
+> 状态：**P0/P1/P2 完成；P3 域名切换进行中**
 > 日期：2026-12-09
 > 仓库：`LamentWy/lament-z`（本地 `~/github/lament-z`）
 > 关联仓库：`LamentWy/private-notes`（博客源码，私有）、`LamentWy/LamentWy.github.io`（博客 Pages 目标，公开）

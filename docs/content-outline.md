@@ -78,7 +78,7 @@
 ## 9. 站点地图
 
 - `/`：单页（首屏、服务、流程、证据、关于、联系）
-- `/blog` → `https://lament-z.com/blog/`（P3 切域后改为 `https://blog.lament-z.com/blog/`）
+- `/blog` → `https://blog.lament-z.com/blog/`
 - `/omni-hotspot` → `https://spot.lament-z.com`（建设中，暂不放出链接）
 - `404.html`：已知博客路径前缀跳转到当前博客地址，其余显示站点 404
 

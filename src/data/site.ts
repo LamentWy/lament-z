@@ -5,8 +5,8 @@ export const site = {
     "用 AI 工作流帮助团队完成存量系统 AI 化改造，帮助非技术创始人把想法做成可用的 MVP。",
   email: "lament.wy@gmail.com",
   github: "https://github.com/LamentWy",
-  blog: "https://lament-z.com/blog/",
-  blogOrigin: "https://lament-z.com",
+  blog: "https://blog.lament-z.com/blog/",
+  blogOrigin: "https://blog.lament-z.com",
   spot: "https://spot.lament-z.com",
 };
 
