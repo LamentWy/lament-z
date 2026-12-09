@@ -167,7 +167,7 @@ curl -s https://api.cloudflare.com/client/v4/user/tokens/verify \
 2. 工作室：移除 `LamentWy/lament-z` 的 Pages 自定义域；仓库变量 `BASE_PATH` 改回 `/lament-z/`；重新部署。
 3. DNS：删除根域 4 条 A 记录，重建 `lament-z.com` CNAME → `lamentwy.github.io`（Cloudflare proxied）；`www` CNAME 恢复 proxied；`blog` 保持 DNS only；battle/web-hook/TXT 不动。
 4. 验证：`https://lament-z.com` 回到博客，`https://blog.lament-z.com` 仍可读；证书未签发时重设自定义域触发。
-5. 注意：博客 CI 的 `DEPLOY_TOKEN` 当前失效，重发前需先更新；否则 `gh-pages` 不会更新。
+5. 注意：博客 CI 使用 deploy key（`DEPLOY_KEY`），确认公钥仍在 `LamentWy.github.io` 的 Deploy keys 且有写权限；否则 `gh-pages` 不会更新。
 
 `LamentWy.github.io` 始终可直接访问，作为兜底。
 
@@ -235,7 +235,7 @@ P0–P4 已完成；P6（SEO/分析收尾）已完成；P5（OmniHotSpot）待�
 | 2026-12-10 | P2 启动 | 确定 delivery ledger 视觉方向；开始 Astro 实现与 Pages 部署 |
 | 2026-12-10 | P2 实现 | Astro 单页、404、OG、响应式样式与 Pages 工作流；commit `f23f5ae`、`aa45933` |
 | 2026-12-10 | 部署成功 | GitHub Actions run `48367328886` 部署 `aa45933`；线上 200，404/跳转/博客回归通过 |
-| 2026-12-10 | P3 博客 | CI CNAME 与 Pages 自定义域切到 `blog.lament-z.com`；子域 HTTPS 200；部署 run `48374553334` 因 `DEPLOY_TOKEN` 失效失败，线上内容未变 |
+| 2026-12-10 | P3 博客 | CI CNAME 与 Pages 自定义域切到 `blog.lament-z.com`；子域 HTTPS 200；部署 run `48374553334` 首次失败（部署令牌失效，已于同日修复），线上内容未变 |
 | 2026-12-10 | P3 工作室 | `BASE_PATH=/`；Pages 自定义域 `lament-z.com`；根域 A 记录 DNS only；证书 approved |
 | 2026-12-10 | P3 完成 | 根域 HTTPS 强制开启；studio 与 blog 均 200；旧路径 `/blog/*` 跳博客；`/lament-z/` 返回 404 |
 | 2026-12-10 | 博客 CI 修复 | run `48374553334` 更新 token 后重跑成功；gh-pages 更新到 `cca6203` |
