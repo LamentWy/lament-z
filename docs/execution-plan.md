@@ -1,6 +1,6 @@
 # lament-studio 执行计划
 
-> 状态：**GitHub 与 Cloudflare 均已授权并验证；执行中（P0/P1）**
+> 状态：**GitHub 与 Cloudflare 均已授权并验证；P0 草稿完成、P1 完成；P2 待大纲确认**
 > 日期：2026-12-09
 > 仓库：`LamentWy/lament-z`（本地 `~/github/lament-z`）
 > 关联仓库：`LamentWy/private-notes`（博客源码，私有）、`LamentWy/LamentWy.github.io`（博客 Pages 目标，公开）
@@ -53,7 +53,7 @@
 关键约束：
 
 - GitHub Pages 每个站点只能绑定一个自定义域。把博客的自定义域改成 `blog.lament-z.com` 后，根域会立即停止由博客提供服务，所以根域必须在同一维护窗口内切到 studio。
-- 根域绑定项目站后站点位于域名根路径 `/`；预览阶段站点在 `https://lamentwy.github.io/lament-z/`，构建必须支持 `BASE_PATH`，切换时用根路径重新构建。
+- 根域绑定项目站后站点位于域名根路径 `/`；预览阶段站点在 `https://lament-z.com/lament-z/`（`lamentwy.github.io/lament-z/` 会 301 到它），构建必须支持 `BASE_PATH`，切换时用根路径重新构建。
 - 使用自定义 Actions 工作流发布时，GitHub 不读取 `CNAME` 文件，自定义域在仓库 Settings → Pages 中设置；建议先完成域名验证，并同时配置 `www` CNAME 以获得自动跳转。
 
 ## 5. 目录规划
@@ -136,7 +136,7 @@ curl -s https://api.cloudflare.com/client/v4/user/tokens/verify \
 
 - 在 `~/github/lament-z` 初始化 Astro 静态站；
 - 实现首页、服务与流程、案例/证据、联系；
-- 移动端与桌面端自查，预览部署到 `https://lamentwy.github.io/lament-z/`（构建时设 `BASE_PATH=/lament-z`）；
+- 移动端与桌面端自查，预览部署到 `https://lament-z.com/lament-z/`（构建时设 `BASE_PATH=/lament-z`）；
 - 此时**不绑定** `lament-z.com`。
 
 验收：预览 URL 可访问；桌面/移动截图检查通过；站内链接无死链。
@@ -216,3 +216,13 @@ curl -s https://api.cloudflare.com/client/v4/user/tokens/verify \
 - [ ] P3 维护窗口时间确认
 
 授权已满足，P0/P1 于 2026-12-09 开始；P2 需 P0 大纲确认后启动。
+
+## 10. 执行记录
+
+| 日期 | 事项 | 结果 |
+| --- | --- | --- |
+| 2026-12-09 | Cloudflare token 校验 | `~/.config/cloudflare/cf.token` 有效；zone `lament-z.com` 与 DNS 记录可读 |
+| 2026-12-09 | GitHub 仓库 | `LamentWy/lament-z` 已创建（公开），`main` 已推送 |
+| 2026-12-09 | GitHub Pages | 已启用，`build_type=workflow`，等待 P2 部署工作流 |
+| 2026-12-09 | blog DNS | `blog.lament-z.com` CNAME → `lamentwy.github.io`（DNS only），权威 NS 与 8.8.8.8 已验证 |
+| 2026-12-09 | P0 | `docs/content-outline.md` 草稿完成，待确认 |
