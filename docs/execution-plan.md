@@ -171,7 +171,7 @@ curl -s https://api.cloudflare.com/client/v4/user/tokens/verify \
 
 `LamentWy.github.io` 始终可直接访问，作为兜底。
 
-### P4 博客重构
+### P4 博客重构（已完成；最终导航标签为「归档」，首页保留「阅读」→ `/blog/`）
 
 - 导航层把 Java / 数据库 / 消息队列合并为一个「技术存档」入口（下拉或折叠），保持物理 URL 不变；
 - 侧边栏按新分组重排；
@@ -239,6 +239,7 @@ P0–P4 已完成；P6（SEO/分析收尾）已完成；P5（OmniHotSpot）待�
 | 2026-12-10 | P3 工作室 | `BASE_PATH=/`；Pages 自定义域 `lament-z.com`；根域 A 记录 DNS only；证书 approved |
 | 2026-12-10 | P3 完成 | 根域 HTTPS 强制开启；studio 与 blog 均 200；旧路径 `/blog/*` 跳博客；`/lament-z/` 返回 404 |
 | 2026-12-10 | 博客 CI 修复 | run `48374553334` 更新 token 后重跑成功；gh-pages 更新到 `cca6203` |
-| 2026-12-10 | P4 博客导航 | Java/数据库/消息队列合并为「技术存档」下拉；侧边栏归档分组；首页突出 1BRC 与书评；commit `9b6b1ad` |
+| 2026-12-10 | P4 博客导航 | Java/数据库/消息队列合并为「技术存档」下拉；侧边栏归档分组；首页突出 1BRC 与书评；commit `9b6b1ad`（后续改为「归档」、首页仅「阅读」并指向 `/blog/`） |
 | 2026-12-10 | P6 SEO | studio 增加 robots/sitemap（`fc1fe9b`）；博客 hostname 切到 `blog.lament-z.com`，sitemap/robots/OG 跟随（`a05097f`） |
 | 2026-12-10 | 部署凭据 | 博客改用 `LamentWy.github.io` 的 deploy key（写权限），私钥存 `DEPLOY_KEY`；workflow `029d957` |
+| 2026-12-10 | 博客精简 | 删除调试记录/更新计划页；导航 首页/Blog/归档；列表页标题「目录」；首页仅「阅读」→ `/blog/`；commit `8e11bf2`、`c0aa998`、`5bd9d6b` |
