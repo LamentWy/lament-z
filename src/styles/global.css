@@ -132,11 +132,6 @@ a {
   text-decoration: none;
 }
 
-.wordmark-slash {
-  color: var(--accent);
-  margin-inline: 1px;
-}
-
 .site-nav {
   display: flex;
   align-items: center;
