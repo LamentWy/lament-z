@@ -1,6 +1,6 @@
 # lament-studio 执行计划
 
-> 状态：**P0/P1/P2 完成；P3 域名切换进行中**
+> 状态：**P0/P1/P2 完成；P3 域名切换完成，根域证书等待签发**
 > 日期：2026-12-09
 > 仓库：`LamentWy/lament-z`（本地 `~/github/lament-z`）
 > 关联仓库：`LamentWy/private-notes`（博客源码，私有）、`LamentWy/LamentWy.github.io`（博客 Pages 目标，公开）
@@ -230,3 +230,5 @@ curl -s https://api.cloudflare.com/client/v4/user/tokens/verify \
 | 2026-12-10 | P2 启动 | 确定 delivery ledger 视觉方向；开始 Astro 实现与 Pages 部署 |
 | 2026-12-10 | P2 实现 | Astro 单页、404、OG、响应式样式与 Pages 工作流；commit `f23f5ae`、`aa45933` |
 | 2026-12-10 | 部署成功 | GitHub Actions run `48367328886` 部署 `aa45933`；线上 200，404/跳转/博客回归通过 |
+| 2026-12-10 | P3 博客 | CI CNAME 与 Pages 自定义域切到 `blog.lament-z.com`；子域 HTTPS 200；部署 run `48374553334` 因 `DEPLOY_TOKEN` 失效失败，线上内容未变 |
+| 2026-12-10 | P3 工作室 | `BASE_PATH=/`；Pages 自定义域 `lament-z.com`；根域 A 记录 DNS only；根域 HTTPS 证书等待签发 |

@@ -1,5 +1,12 @@
 # Backlog
 
+## 部署
+
+- [ ] 更新 private-notes 的 `DEPLOY_TOKEN`（2026-12-10 发现失效）
+  - 现象：run `48374553334` 推送到 `LamentWy/LamentWy.github.io` 时返回 `Invalid username or token`。
+  - 影响：博客下次发布无法自动部署；域名切换本身已通过 Pages API/CNAME 完成，线上仍是切换前构建。
+  - 修复：创建对 `LamentWy/LamentWy.github.io` 有 `contents: write` 的 fine-grained PAT，更新 secret 后重跑 workflow。
+
 ## 工具与编辑器
 
 - [ ] Biome LSP 是否安装（2026-12-10 决定：暂不安装）
