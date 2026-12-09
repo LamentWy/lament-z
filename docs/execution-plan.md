@@ -1,6 +1,6 @@
 # lament-studio 执行计划
 
-> 状态：**P0/P1/P2 完成；P3 域名切换完成，根域证书等待签发**
+> 状态：**P0/P1/P2/P3 完成；P4 博客重构待执行**
 > 日期：2026-12-09
 > 仓库：`LamentWy/lament-z`（本地 `~/github/lament-z`）
 > 关联仓库：`LamentWy/private-notes`（博客源码，私有）、`LamentWy/LamentWy.github.io`（博客 Pages 目标，公开）
@@ -161,10 +161,15 @@ curl -s https://api.cloudflare.com/client/v4/user/tokens/verify \
 - `/docs/java/*`、`/docs/database/*`、`/docs/message-queue/*`、`/blog/*` 通过 studio 的 `404.html` 跳到博客子域对应路径（GitHub Pages 无服务端 301，属已知限制）；
 - 无混合内容告警。
 
-回滚：
+回滚（2026-12-10 实测记录）：
 
-- 移除 studio 仓库自定义域；博客 Pages 自定义域改回 `lament-z.com`，CI 的 CNAME 回退，根域 DNS 恢复原 A 记录；
-- `LamentWy.github.io` 始终可直接访问，作为兜底。
+1. 博客：`LamentWy.github.io` 的 Pages cname 改回 `lament-z.com`；`private-notes` master 的 CI CNAME 回退为 `lament-z.com` 并推送。
+2. 工作室：移除 `LamentWy/lament-z` 的 Pages 自定义域；仓库变量 `BASE_PATH` 改回 `/lament-z/`；重新部署。
+3. DNS：删除根域 4 条 A 记录，重建 `lament-z.com` CNAME → `lamentwy.github.io`（Cloudflare proxied）；`www` CNAME 恢复 proxied；`blog` 保持 DNS only；battle/web-hook/TXT 不动。
+4. 验证：`https://lament-z.com` 回到博客，`https://blog.lament-z.com` 仍可读；证书未签发时重设自定义域触发。
+5. 注意：博客 CI 的 `DEPLOY_TOKEN` 当前失效，重发前需先更新；否则 `gh-pages` 不会更新。
+
+`LamentWy.github.io` 始终可直接访问，作为兜底。
 
 ### P4 博客重构
 
@@ -212,10 +217,10 @@ curl -s https://api.cloudflare.com/client/v4/user/tokens/verify \
 - [x] GitHub `workflow` scope 已验证（2026-12-09）
 - [x] Cloudflare token 已保存到 `~/.config/cloudflare/cf.token`
 - [x] token 验证通过（Zone Read、DNS Edit，无需 Account 权限）
-- [ ] P0 文案大纲确认
-- [ ] P3 维护窗口时间确认
+- [x] P0 文案大纲确认（2026-12-10）
+- [x] P3 域名切换完成（2026-12-10）
 
-授权已满足，P0/P1 于 2026-12-09 开始；P2 需 P0 大纲确认后启动。
+P0–P3 已完成；P4（博客导航重构）待执行。
 
 ## 10. 执行记录
 
@@ -231,4 +236,6 @@ curl -s https://api.cloudflare.com/client/v4/user/tokens/verify \
 | 2026-12-10 | P2 实现 | Astro 单页、404、OG、响应式样式与 Pages 工作流；commit `f23f5ae`、`aa45933` |
 | 2026-12-10 | 部署成功 | GitHub Actions run `48367328886` 部署 `aa45933`；线上 200，404/跳转/博客回归通过 |
 | 2026-12-10 | P3 博客 | CI CNAME 与 Pages 自定义域切到 `blog.lament-z.com`；子域 HTTPS 200；部署 run `48374553334` 因 `DEPLOY_TOKEN` 失效失败，线上内容未变 |
-| 2026-12-10 | P3 工作室 | `BASE_PATH=/`；Pages 自定义域 `lament-z.com`；根域 A 记录 DNS only；根域 HTTPS 证书等待签发 |
+| 2026-12-10 | P3 工作室 | `BASE_PATH=/`；Pages 自定义域 `lament-z.com`；根域 A 记录 DNS only；证书 approved |
+| 2026-12-10 | P3 完成 | 根域 HTTPS 强制开启；studio 与 blog 均 200；旧路径 `/blog/*` 跳博客；`/lament-z/` 返回 404 |
+| 2026-12-10 | 博客 CI 待修 | run `48374553334` 失败：`DEPLOY_TOKEN` 失效；见 `backlog.md` |
