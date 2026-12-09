@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="lament-studio">
+  <rect width="64" height="64" fill="#0c1319"/>
+  <path d="M15 13v38h10V13zM29 13v38h18" fill="none" stroke="#e7eef5" stroke-width="6"/>
+  <circle cx="51" cy="13" r="4" fill="#1f4bff"/>
+</svg>

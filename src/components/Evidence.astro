@@ -1,0 +1,28 @@
+---
+import { evidence } from "../data/site";
+---
+
+<section class="section container" id="evidence" aria-labelledby="evidence-title">
+  <h2 id="evidence-title">交付记录</h2>
+  <p class="section-lead">能点开的证据，比形容词有用。</p>
+  <div class="evidence-list">
+    {
+      evidence.map((item) => (
+        <article class="evidence-row">
+          <div class="evidence-label">
+            <h3>{item.label}</h3>
+            <span class:list={["status", `status-${item.tone}`]}>{item.status}</span>
+          </div>
+          <p class="evidence-body">{item.body}</p>
+          <div class="evidence-links">
+            {item.links.map((link) => (
+              <a href={link.href} target="_blank" rel="noopener noreferrer">
+                {link.label}
+              </a>
+            ))}
+          </div>
+        </article>
+      ))
+    }
+  </div>
+</section>

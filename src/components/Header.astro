@@ -1,0 +1,24 @@
+---
+import { site } from "../data/site";
+import { withBase } from "../lib/url";
+
+const mailto = `mailto:${site.email}?subject=${encodeURIComponent("场景诊断")}`;
+const navItems = [
+  { label: "能力", href: withBase("#capabilities") },
+  { label: "流程", href: withBase("#workflow") },
+  { label: "证据", href: withBase("#evidence") },
+  { label: "联系", href: withBase("#contact") },
+];
+---
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="wordmark" href={withBase("/")} aria-label="lament-studio 首页">
+      lament<span class="wordmark-slash">/</span>studio
+    </a>
+    <nav class="site-nav" aria-label="页面导航">
+      {navItems.map((item) => <a href={item.href}>{item.label}</a>)}
+    </nav>
+    <a class="header-mail" href={mailto}>写邮件</a>
+  </div>
+</header>

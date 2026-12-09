@@ -1,0 +1,23 @@
+---
+import { capabilities } from "../data/site";
+---
+
+<section class="section container" id="capabilities" aria-labelledby="capabilities-title">
+  <h2 id="capabilities-title">能做什么</h2>
+  <div class="capability-list">
+    {
+      capabilities.map((item, index) => (
+        <article class="capability-row">
+          <div class="capability-label">
+            <span class="capability-index" aria-hidden="true">
+              {String(index + 1).padStart(2, "0")}
+            </span>
+            <h3>{item.title}</h3>
+          </div>
+          <p class="capability-body">{item.body}</p>
+          <p class="capability-fit">{item.fit}</p>
+        </article>
+      ))
+    }
+  </div>
+</section>

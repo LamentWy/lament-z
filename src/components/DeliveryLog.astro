@@ -1,0 +1,26 @@
+---
+import { deliveryLog } from "../data/site";
+---
+
+<figure class="delivery-log" aria-labelledby="delivery-log-title">
+  <div class="log-bar">
+    <span class="log-title" id="delivery-log-title">delivery.log</span>
+    <span>static / prerendered</span>
+  </div>
+  <div class="log-body">
+    {
+      deliveryLog.map((row) => (
+        <div class="log-row">
+          <span class="log-date">{row.date}</span>
+          <span class="log-phase">{row.phase}</span>
+          <span class="log-text">{row.text}</span>
+          <span class="log-ref">{row.ref}</span>
+        </div>
+      ))
+    }
+  </div>
+  <figcaption class="log-foot">
+    <span>$ tail -f delivery.log</span>
+    <span class="log-cursor" aria-hidden="true"></span>
+  </figcaption>
+</figure>

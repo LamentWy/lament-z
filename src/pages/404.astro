@@ -1,0 +1,33 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import { site } from "../data/site";
+import { basePath, withBase } from "../lib/url";
+---
+
+<BaseLayout title="页面不存在 | lament-studio" description="这个路径没有对应页面。">
+  <Header />
+  <main class="notfound container" id="main">
+    <p class="notfound-code">404</p>
+    <h1>这个路径没有对应页面。</h1>
+    <p class="notfound-copy">如果你在找旧博客文章，页面会自动跳到当前博客地址。</p>
+    <a class="button button-primary" href={withBase("/")}>回到首页</a>
+  </main>
+  <Footer />
+  <script is:inline define:vars={{ basePath, blogOrigin: site.blogOrigin }}>
+    (() => {
+      const prefixes = ["/docs/java", "/docs/database", "/docs/message-queue", "/blog", "/guide"];
+      let path = window.location.pathname;
+      if (basePath && path.startsWith(basePath)) {
+        path = path.slice(basePath.length) || "/";
+      }
+      const matches = prefixes.some(
+        (prefix) => path === prefix || path.startsWith(prefix + "/")
+      );
+      if (matches) {
+        window.location.replace(blogOrigin + path + window.location.search + window.location.hash);
+      }
+    })();
+  </script>
+</BaseLayout>

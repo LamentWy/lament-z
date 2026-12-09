@@ -1,0 +1,25 @@
+---
+import DeliveryLog from "./DeliveryLog.astro";
+import { site } from "../data/site";
+
+const mailto = `mailto:${site.email}?subject=${encodeURIComponent("场景诊断")}`;
+---
+
+<section class="hero container" aria-labelledby="hero-title">
+  <div class="hero-copy">
+    <h1 class="hero-title" id="hero-title">
+      <span class="hero-line">把 AI 工作流，</span>
+      <span class="hero-line">做成能交付的</span>
+      <span class="hero-line hero-emphasis">工程结果</span>
+    </h1>
+    <p class="hero-lead">
+      存量系统 AI 化改造、从想法到可用 MVP、团队 AI 工作流搭建。每一步都有计划、提交记录和可验收的产物；关键节点由你确认。
+    </p>
+    <div class="hero-actions">
+      <a class="button button-primary" href={mailto}>预约 30 分钟诊断</a>
+      <a class="button button-ghost" href="#workflow">看工作流怎么跑</a>
+    </div>
+    <p class="hero-meta">独立开发 · 远程协作 · 2026</p>
+  </div>
+  <DeliveryLog />
+</section>

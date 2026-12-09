@@ -1,0 +1,33 @@
+---
+import { workflow } from "../data/site";
+---
+
+<section class="section container" id="workflow" aria-labelledby="workflow-title">
+  <h2 id="workflow-title">怎么工作</h2>
+  <p class="section-lead">每一步都有产出和明确的人工确认点。</p>
+  <ol class="workflow-list">
+    {
+      workflow.map((item) => (
+        <li class="workflow-step">
+          <span class="step-number" aria-hidden="true">
+            {item.step}
+          </span>
+          <div class="step-main">
+            <h3>{item.title}</h3>
+            <p class="step-output">{item.output}</p>
+          </div>
+          <dl class="step-meta">
+            <div>
+              <dt>谁负责</dt>
+              <dd>{item.who}</dd>
+            </div>
+            <div>
+              <dt>人工确认</dt>
+              <dd>{item.gate}</dd>
+            </div>
+          </dl>
+        </li>
+      ))
+    }
+  </ol>
+</section>
