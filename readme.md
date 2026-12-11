@@ -59,7 +59,11 @@ backlog.md      待办与维护项
 | --- | --- | --- | --- |
 | studio | `LamentWy/lament-z` | GitHub Pages（Actions） | `lament-z.com` |
 | blog | `LamentWy/private-notes` 的 `master` | `LamentWy/LamentWy.github.io` 的 `gh-pages` | `blog.lament-z.com` |
-| OmniHotSpot | `LamentWy/omni-hotspot`（未创建） | GitHub Pages（计划） | `spot.lament-z.com`（计划） |
+| OmniHotSpot | `LamentWy/omni-hotspot` | GitHub Pages（Actions） | `spot.lament-z.com` |
+
+### 维护边界
+
+`lament-z-blog` 与 OmniHotSpot 自 2026-12-11 起独立维护：代码、CI、数据与发布都在各自仓库完成；本仓库（`lament-z`）只维护 `lament-z.com` 本站，并保留入口链接与历史记录，不再把两者的待办、部署或抓取纳入 studio 的 backlog / 执行计划。
 
 注意：
 
@@ -79,5 +83,5 @@ backlog.md      待办与维护项
 
 ## 维护提醒
 
-- P5 OmniHotSpot 待立项；`spot.lament-z.com` 暂无记录。
-- 博客部署使用 `LamentWy.github.io` 的 deploy key（写权限），私钥存于 `private-notes` 的 `DEPLOY_KEY`；轮换时同时更新仓库 Deploy keys 与 secret。
+- studio 仓库只维护 `lament-z.com` 本站；`lament-z-blog` 与 OmniHotSpot 的代码、CI、数据和部署凭据都在各自仓库维护。
+- 本仓库的入口链接是展示用途，不代表在 studio 内维护这两个项目。

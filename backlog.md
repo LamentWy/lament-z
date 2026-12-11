@@ -1,5 +1,9 @@
 # Backlog
 
+## 维护边界
+
+- [x] 2026-12-11：`lament-z-blog` 与 OmniHotSpot 独立维护；本 backlog 只跟踪 studio 本站，不再收录两者的任务。
+
 ## 部署
 
 - [x] 更新 private-notes 的 `DEPLOY_TOKEN`（2026-12-10 已修复）

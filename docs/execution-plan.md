@@ -1,10 +1,11 @@
 # lament-studio 执行计划
 
-> 状态：**P0–P4、P6 完成；P5 OmniHotSpot 待立项**
-> 日期：2026-12-09
+> 状态：**P0–P6 完成；P5 OmniHotSpot 已上线；lament-z-blog 与 OmniHotSpot 自 2026-12-11 起独立维护**
+> 日期：2026-12-09（2026-12-11 更新维护边界）
 > 仓库：`LamentWy/lament-z`（本地 `~/github/lament-z`）
 > 关联仓库：`LamentWy/private-notes`（博客源码，私有）、`LamentWy/LamentWy.github.io`（博客 Pages 目标，公开）
 > 域名：`lament-z.com`（Cloudflare 托管，NS：`adi.ns.cloudflare.com` / `guss.ns.cloudflare.com`）
+> 维护边界：自 2026-12-11 起，`lament-z-blog` 与 OmniHotSpot 的代码、CI、数据与发布在各自仓库完成；本计划只保留历史记录，不再更新其抓取/部署细节。
 
 ## 1. 目标与范围
 
@@ -24,7 +25,7 @@
 | D2 | studio 使用 Astro 静态站，部署到 GitHub Pages | 内容优先、默认零 JS；通过 Actions 发布到项目站 `LamentWy/lament-z` |
 | D3 | 托管拓扑（全 GitHub Pages） | `lament-z.com` → GitHub Pages 项目站（studio）；`blog.lament-z.com` → GitHub Pages 用户站（现有 VuePress 博客）；`spot.lament-z.com` → GitHub Pages 项目站（OmniHotSpot） |
 | D4 | 博客重构只做导航层合并 | Java / 数据库 / 消息队列在导航上合并为「技术存档」，物理 URL 保持不变，避免大批 301；博客（书评、1BRC）提到一级入口 |
-| D5 | OmniHotSpot 独立仓库 | 本地 `~/github/omni-hotspot`（当前不存在），GitHub 仓库 `LamentWy/omni-hotspot`；静态前端 + GitHub Actions 定时抓取，GitHub Pages 部署 |
+| D5 | OmniHotSpot 独立仓库 | 已创建并上线 `LamentWy/omni-hotspot`；自 2026-12-11 起独立维护，studio 只保留入口链接。 |
 | D6 | 域名切换放在 studio 预览验收之后 | 一次性切换博客子域和根域，缩短空窗；切换前完成预览验收 |
 | D7 | 命名暂不动 | 继续用 `lament-studio` 作为工作名，正式名称在 P0 定稿后再统一改名，避免域名和 SEO 返工 |
 
@@ -181,15 +182,16 @@ curl -s https://api.cloudflare.com/client/v4/user/tokens/verify \
 验收：导航只保留一个技术存档入口；博客入口一级可见；`pnpm run docs:build` 通过；旧 URL 全部可用。
 权限：GitHub（workflow scope 仅用于改 CI，正文改动用普通推送）。
 
-### P5 OmniHotSpot MVP
+### P5 OmniHotSpot MVP（已完成，独立维护）
 
 - 创建 `~/github/omni-hotspot` 与公开仓库 `LamentWy/omni-hotspot`；
-- 静态前端（Astro 或轻量原生）+ 抓取脚本；GitHub Actions 定时（建议每小时）抓取、构建、部署到 Pages；
+- 静态前端（Astro 或轻量原生）+ 抓取脚本；GitHub Actions 定时（实际为每日 08:00）抓取、构建、部署到 Pages；
 - MVP 数据源控制在 3–5 个，优先有稳定 API/RSS 的源（如 Hacker News、GitHub Trending、V2EX、机器之心/量子位 RSS），避免与 AIHOT 雷同的 UI；
 - 绑定自定义域 `spot.lament-z.com`（CNAME → `LamentWy.github.io`，DNS only）。
 
 验收：`https://spot.lament-z.com` 可访问；数据按计划更新；无自建服务器依赖。
 权限：GitHub 新建仓库与 Pages；Cloudflare DNS 一条记录。
+- 2026-12-11 起独立维护：抓取、构建、部署与数据都在 `LamentWy/omni-hotspot`；实际实现为每日 08:00 事件化简报，详见该仓库 README。
 
 ### P6 收尾
 
@@ -220,7 +222,7 @@ curl -s https://api.cloudflare.com/client/v4/user/tokens/verify \
 - [x] P0 文案大纲确认（2026-12-10）
 - [x] P3 域名切换完成（2026-12-10）
 
-P0–P4 已完成；P6（SEO/分析收尾）已完成；P5（OmniHotSpot）待立项。
+P0–P6 已完成；P5（OmniHotSpot）已上线并独立维护。
 
 ## 10. 执行记录
 

@@ -166,6 +166,6 @@ Rules: no Inter/Roboto; two families only; body never below 14px; Chinese headin
 ## 9. Known Debt
 
 - OG image is generated from the built hero after the first deploy; final artwork can be refined in P6.
-- Blog and OmniHotSpot URLs change at P3 (`blog.lament-z.com`, `spot.lament-z.com`); keep them in one data file.
+- Blog and OmniHotSpot are separately maintained properties; keep their URLs in `site.ts` rather than duplicating them.
 - WeChat is intentionally absent until the user confirms a handle.
 - Automatic dark theme is implemented; no manual theme toggle (not required).

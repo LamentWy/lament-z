@@ -109,10 +109,10 @@ export const evidence: EvidenceItem[] = [
   },
   {
     label: "OmniHotSpot",
-    status: "建设中",
-    tone: "warn",
-    body: "定时抓取、构建与静态部署的链路，完成后替换为线上链接。",
-    links: [],
+    status: "已上线",
+    tone: "ok",
+    body: "每日事件化技术与 AI 热点简报，独立仓库维护。",
+    links: [{ label: "访问站点", href: site.spot }],
   },
 ];
 
